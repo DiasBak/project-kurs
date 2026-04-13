@@ -1,0 +1,52 @@
+{% extends "apps/base.html" %}
+
+{% block title %}Редактирование рейса #{{ train.id }} | ЖД Билеты{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            
+            <div class="mb-4">
+                <a href="{% url 'train_list' %}" class="text-decoration-none text-secondary">
+                    &larr; Назад к расписанию
+                </a>
+            </div>
+
+            <div class="card shadow border-0 border-top border-warning border-4">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 fw-bold">✏️ Редактирование рейса #{{ train.id }}</h4>
+                </div>
+                
+                <div class="card-body p-4 bg-light">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {{ form.as_p }}
+                        
+                        <hr class="my-4">
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'train_list' %}" class="btn btn-outline-secondary px-4">Отмена</a>
+                            <button type="submit" class="btn btn-success px-4 fw-bold shadow-sm">
+                                Сохранить изменения
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Немного стилей, чтобы стандартные <p> от Django выглядели аккуратно */
+    .card-body p {
+        margin-bottom: 1rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #555;
+    }
+</style>
+{% endblock %}

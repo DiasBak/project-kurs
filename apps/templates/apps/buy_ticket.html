@@ -1,0 +1,54 @@
+{% extends 'apps/base.html' %}
+
+{% block title %}Оформление билета{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="mb-3">
+            <a href="{% url 'train_detail' carriage.train.id %}" class="btn btn-outline-secondary btn-sm">&larr; Назад к поезду</a>
+        </div>
+        
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0">Оформление билета</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info mb-4">
+                    <strong>Поезд:</strong> {{ carriage.train.number }} <br>
+                    <strong>Вагон:</strong> №{{ carriage.number }} ({{ carriage.get_type_display }}) <br>
+                    <strong>Базовая цена:</strong> ${{ carriage.base_ticket_price }}
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ field.label }}</label>
+                            {% if field.field.widget.input_type == 'checkbox' %}
+                                <div class="form-check">
+                                    {{ field }}
+                                </div>
+                            {% else %}
+                                {{ field }} {% endif %}
+                            
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    
+                    <button type="submit" class="btn btn-success w-100 mt-2 py-2 fw-bold">Подтвердить и купить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

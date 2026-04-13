@@ -1,0 +1,28 @@
+{% extends "apps/base.html" %}
+{% block title %}Удаление рейса #{{ train.id }} | ЖД Билеты{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 border-top border-danger border-4 text-center">
+                <div class="card-body p-5">
+                    <h1 class="display-1 text-danger mb-4">⚠️</h1>
+                    <h3 class="fw-bold mb-3">Удаление рейса</h3>
+                    <p class="text-muted mb-4">
+                        Вы уверены, что хотите удалить рейс <strong>#{{ train.id }}</strong><br>
+                        ({{ train.departure_station }} &rarr; {{ train.destination_station }})?
+                    </p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="{% url 'train_list' %}" class="btn btn-outline-secondary px-4">Отмена</a>
+                            <button type="submit" class="btn btn-danger px-4 fw-bold shadow-sm">Да, удалить рейс</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

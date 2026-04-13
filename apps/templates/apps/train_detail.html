@@ -1,0 +1,81 @@
+{% extends 'apps/base.html' %}
+
+{% block title %}Поезд {{ train.number }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'train_list' %}" class="btn btn-outline-secondary btn-sm">&larr; Назад к поиску</a>
+</div>
+
+<div class="card shadow-sm mb-4 border-0">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Поезд {{ train.number }}: {{ train.departure_station }} &mdash; {{ train.destination_station }}</h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Отправление:</strong> {{ train.departure_datetime|date:"d.m.Y H:i" }}</p>
+                <p><strong>Прибытие:</strong> {{ train.arrival_datetime|date:"d.m.Y H:i" }}</p>
+                <p class="mb-0"><strong>Время в пути:</strong> {{ train.travel_time }}</p>
+            </div>
+            <div class="col-md-6 mt-3 mt-md-0">
+                <h5 class="border-bottom pb-2">Остановки по маршруту:</h5>
+                <ul class="list-group list-group-flush">
+                    {% for station in train.stations.all %}
+                        <li class="list-group-item px-0 py-1 bg-transparent">
+                            <strong>{{ station.name }}</strong>
+                            {% if not station.is_terminal %}
+                                <span class="text-muted small ms-2">(стоянка + перегон: {{ station.time_to_next }})</span>
+                            {% else %}
+                                <span class="badge bg-secondary ms-2">Конечная</span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-3">Доступные вагоны</h3>
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover table-bordered align-middle bg-white mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Вагон</th>
+                <th>Тип</th>
+                <th>Условия</th>
+                <th>Свободных мест</th>
+                <th>Цена</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for carriage in train.carriages.all %}
+                <tr>
+                    <td><strong>№ {{ carriage.number }}</strong></td>
+                    <td>{{ carriage.get_type_display }}</td>
+                    <td>
+                        {% if carriage.is_non_smoking %}
+                            <span class="badge bg-success">Некурящий</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Можно курить</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ carriage.free_seats }} из {{ carriage.total_seats }}</td>
+                    <td class="text-primary fw-bold">${{ carriage.base_ticket_price }}</td>
+                    <td>
+                        {% if carriage.free_seats > 0 %}
+                            <a href="{% url 'buy_ticket' carriage.id %}" class="btn btn-primary btn-sm">Купить билет</a>
+                        {% else %}
+                            <span class="text-danger fw-bold">Мест нет</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-center py-4 text-muted">К этому поезду пока не прицеплены вагоны.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

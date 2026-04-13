@@ -1,0 +1,56 @@
+{% extends "apps/base.html" %}
+
+{% block title %}Вход — ИС "Железная дорога"{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-6 col-lg-4">
+            
+            <div class="text-center mb-4">
+                <h1 class="display-6 fw-bold text-primary">Вход в систему</h1>
+                <p class="text-muted">Введите данные для доступа к бронированию</p>
+            </div>
+
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
+                            <div class="alert alert-danger small py-2">
+                                Неверное имя пользователя или пароль.
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Логин</label>
+                            <input type="text" name="username" class="form-control form-control-lg bg-light" placeholder="Username" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold">Пароль</label>
+                            <input type="password" name="password" class="form-control form-control-lg bg-light" placeholder="••••••••" required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                Войти в личный кабинет
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-white border-0 text-center pb-4">
+                    <span class="text-muted small">Впервые у нас?</span>
+                    <a href="{% url 'register' %}" class="small fw-bold text-decoration-none">Создать аккаунт</a>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="/" class="text-muted small text-decoration-none">← Вернуться на главную</a>
+            </div>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}
